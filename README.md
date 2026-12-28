@@ -28,6 +28,7 @@ wsl --install -d Ubuntu
 - Install nginx and MariaDB: `apt install -y apt-transport-https nginx mariadb-server`
 - Install PHP 8.4: `apt install -y php8.4-fpm php8.4-mbstring php8.4-curl php8.4-bz2 php8.4-zip php8.4-xml php8.4-gd php8.4-mysql php8.4-intl php8.4-sqlite3 php8.4-soap php8.4-bcmath php8.4-memcached php8.4-redis php8.4-xmlrpc php8.4-imagick`
 - Install PHP 8.5: `apt install -y php8.5-fpm php8.5-mbstring php8.5-curl php8.5-bz2 php8.5-zip php8.5-xml php8.5-gd php8.5-mysql php8.5-intl php8.5-sqlite3 php8.5-soap php8.5-bcmath php8.5-memcached php8.5-redis php8.5-xmlrpc php8.5-imagick`
+- Install PHP 8.6: `apt install -y php8.6-fpm php8.6-mbstring php8.6-curl php8.6-bz2 php8.6-zip php8.6-xml php8.6-gd php8.6-mysql php8.6-intl php8.6-sqlite3 php8.6-soap php8.6-bcmath php8.6-memcached php8.6-redis php8.6-xmlrpc php8.6-imagick`
 - Optional dependencies: `apt install -y rlwrap git dos2unix default-jre htop unzip dh-autoreconf redis-server pv ack unoconv git-delta dnsutils plocate multitail hiera-eyaml`
 - `locale-gen nl_NL && locale-gen nl_NL.UTF-8 && locale-gen --purge`
 - Copy your private key to the `~/.ssh/` directory
@@ -52,7 +53,7 @@ You can copy this directory to your /etc/nginx folder:
 
 # php-fpm
 We have some config items to change in the www PHP FPM pool. If you installed multiple PHP versions, you must change this for all versions.
-`sudo nano /etc/php/8.5/fpm/pool.d/www.conf`
+`sudo nano /etc/php/8.6/fpm/pool.d/www.conf`
 - `user` should be set to your username. Most likely your first name in lowercase.
 - `group` should be set to your username. Most likely your first name in lowercase.
 - `listen` should be set to `127.0.0.1:9250`
@@ -140,7 +141,7 @@ We've defined a `restart` function in our `~/.bash_aliases` file to help startin
 ```
 sudo mkdir -p /var/run/php
 sudo service nginx restart
-sudo service php8.4-fpm restart
+sudo service php8.6-fpm restart
 sudo mkdir /var/run/mysqld && sudo chown mysql:mysql /var/run/mysqld
 sudo service mysql start
 sudo service redis-server start
