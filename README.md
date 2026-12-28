@@ -23,15 +23,43 @@ wsl --install -d Ubuntu
 - `touch ~/.hushlogin`
 - `sudo su`
 - `passwd --delete USERNAME`
+
+## PHP repository
+
+We use Ondřej Surý's PHP repository to install and maintain multiple PHP versions alongside each other.
+
+**Note:** As of December 2026, the old `ppa:ondrej/php` Launchpad repository is no longer maintained. If you are updating an existing WSL installation, remove the old PPA first:
+
+```bash
+add-apt-repository --remove ppa:ondrej/php -y
+```
+
+Install the new repository using the official installation script:
+
+```bash
+apt update
+apt install -y ca-certificates curl
+curl -fsSL https://packages.sury.org/php/README.txt -o /tmp/sury-php.sh
+bash /tmp/sury-php.sh
+```
+
+More information: https://deb.sury.org/
+
+The availability and build status of PHP packages can be checked at https://todeveni.github.io/php-repo-matrix/
+
+## Packages
+
 - `apt update`
 - `apt upgrade -y`
 - Install nginx and MariaDB: `apt install -y apt-transport-https nginx mariadb-server`
-- Install PHP 8.4: `apt install -y php8.4-fpm php8.4-mbstring php8.4-curl php8.4-bz2 php8.4-zip php8.4-xml php8.4-gd php8.4-mysql php8.4-intl php8.4-sqlite3 php8.4-soap php8.4-bcmath php8.4-memcached php8.4-redis php8.4-xmlrpc php8.4-imagick`
-- Install PHP 8.5: `apt install -y php8.5-fpm php8.5-mbstring php8.5-curl php8.5-bz2 php8.5-zip php8.5-xml php8.5-gd php8.5-mysql php8.5-intl php8.5-sqlite3 php8.5-soap php8.5-bcmath php8.5-memcached php8.5-redis php8.5-xmlrpc php8.5-imagick`
-- Install PHP 8.6: `apt install -y php8.6-fpm php8.6-mbstring php8.6-curl php8.6-bz2 php8.6-zip php8.6-xml php8.6-gd php8.6-mysql php8.6-intl php8.6-sqlite3 php8.6-soap php8.6-bcmath php8.6-memcached php8.6-redis php8.6-xmlrpc php8.6-imagick`
-- Optional dependencies: `apt install -y rlwrap git dos2unix default-jre htop unzip dh-autoreconf redis-server pv ack unoconv git-delta dnsutils plocate multitail hiera-eyaml`
+- Install PHP 8.4: `apt install -y php8.4-{cli,fpm,mbstring,curl,bz2,zip,xml,gd,mysql,intl,sqlite3,soap,bcmath,memcached,redis,xmlrpc,imagick,opcache}`
+- Install PHP 8.5: `apt install -y php8.5-{cli,fpm,mbstring,curl,bz2,zip,xml,gd,mysql,intl,sqlite3,soap,bcmath,memcached,redis,xmlrpc,imagick}`
+- Install PHP 8.6: `apt install -y php8.6-{cli,fpm,mbstring,curl,bz2,zip,xml,gd,mysql,intl,sqlite3,soap,bcmath,memcached,redis,xmlrpc,imagick}`
+- Optional dependencies: `apt install -y rlwrap git dos2unix default-jre htop unzip dh-autoreconf redis-server memcached pv ack unoconv git-delta dnsutils plocate multitail hiera-eyaml`
 - `locale-gen nl_NL && locale-gen nl_NL.UTF-8 && locale-gen --purge`
 - Copy your private key to the `~/.ssh/` directory
+
+**Note:** Starting with PHP 8.5, OPcache is built into PHP itself. A separate OPcache package is no longer required. Remove any manually configured `zend_extension=opcache.so` directives when migrating from older PHP versions.
 
 # NodeJS
 ```
